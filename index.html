@@ -1,115 +1,63 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sistemas de segurança digital, proteção M-Pesa e gestão de negócios em Moçambique. Conheça o catálogo da LUÍS_SYSTEMS.">
-    <title>LUÍS_SYSTEMS | Segurança e Sistemas Digitais Moçambique</title>
+    <title>LUÍS_SYSTEMS | Segurança Digital Moçambique</title>
     <style>
-</head>
-        :root { --neon: #00f2ff; --bg: #000000; --card: #0d0d0d; --text: #ffffff; --accent: #ff0055; }
+        :root { --neon: #00f2ff; --bg: #000000; --card: #0d0d0d; --text: #ffffff; }
         
         body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding-bottom: 80px; overflow-x: hidden; }
 
-        /* Estilo do Topo (Igual à Foto) */
-        header { padding: 25px; border-bottom: 1px solid #1a1a1a; position: sticky; top: 0; background: var(--bg); z-index: 100; }
+        header { padding: 25px; border-bottom: 1px solid #1a1a1a; text-align: center; background: #050505; }
         header h1 { font-size: 20px; color: var(--neon); margin: 0; text-transform: uppercase; letter-spacing: 2px; }
-        header h1 span { color: var(--accent); font-size: 14px; }
 
-        /* Busca */
+        /* PERFIL PROFISSIONAL NO TOPO */
+        .perfil-topo { display: flex; align-items: center; padding: 15px 20px; background: #0a0a0a; border-bottom: 1px solid #1a1a1a; gap: 15px; }
+        .foto-perfil { width: 50px; height: 50px; background: #0d0d0d; border: 2px solid var(--neon); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 0 15px rgba(0, 242, 255, 0.3); text-shadow: 0 0 10px var(--neon); }
+        .info-perfil { display: flex; flex-direction: column; }
+        .nome-admin { font-weight: bold; font-size: 15px; color: #fff; }
+        .status-online { font-size: 11px; color: #00ff88; margin-top: 2px; font-weight: bold; }
+
+        /* BUSCA */
         .search-box { padding: 15px; text-align: center; }
-        #searchInput { 
-            width: 90%; padding: 12px; border-radius: 8px; border: 1px solid #333; 
-            background: #111; color: #fff; outline: none;
-        }
+        #searchInput { width: 90%; padding: 12px; border-radius: 8px; border: 1px solid #333; background: #111; color: #fff; outline: none; border-bottom: 2px solid var(--neon); }
 
-        /* Lista Vertical Estilo Cyber */
-        .lista { 
-    display: grid; 
-    grid-template-columns: 1fr 1fr; /* Isto faz as duas colunas */
-    gap: 10px; 
-    padding: 10px; 
-}
+        /* GRELHA DE PROJETOS */
+        .lista { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
+        .card { background: var(--card); padding: 15px; border-radius: 10px; text-align: center; border-bottom: 3px solid var(--neon); cursor: pointer; transition: 0.2s; }
+        .card:active { transform: scale(0.95); }
+        .icon-container { font-size: 32px; margin-bottom: 8px; }
+        .nome-sistema { font-size: 12px; font-weight: bold; display: block; color: #eee; height: 32px; display: flex; align-items: center; justify-content: center; }
+        .preco-sistema { font-size: 11px; color: var(--neon); font-weight: bold; margin-top: 5px; }
 
-.card { 
-    background: #0d0d0d; 
-    padding: 15px; 
-    border-radius: 10px; 
-    text-align: center; 
-    border-bottom: 2px solid #00f2ff;
-}
-
-.icon-container { font-size: 30px; margin-bottom: 5px; }
-.nome-sistema { font-size: 12px; font-weight: bold; display: block; color: #fff; }
-.preco-sistema { font-size: 11px; color: #00f2ff; }
-
-            padding: 12px; border-radius: 8px; border-left: 3px solid var(--neon);
-            cursor: pointer; transition: 0.2s;
-        }
-        .card:active { transform: scale(0.97); background: #161616; }
-
-        .icon-container {
-            width: 45px; height: 45px; background: #1a1a1a; border-radius: 6px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 22px; margin-right: 15px; border: 1px solid #222;
-        }
-
-        .nome-sistema { flex-grow: 1; font-size: 14px; font-weight: 600; }
-        .preco-sistema { color: var(--neon); font-weight: 800; font-size: 13px; }
-
-        /* Modal e Tutoriais (Restaurados) */
-        #modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: var(--bg); z-index:9999; overflow-y: auto; }
-        .tutorial-step { padding: 40px 25px; text-align: center; display: none; min-height: 100vh; flex-direction: column; align-items: center; justify-content: center; }
+        /* MODAL DE TUTORIAL (CORRIGIDO) */
+        #modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: #000000 !important; z-index:9999; overflow-y: auto; }
+        .tutorial-step { padding: 40px 25px; text-align: center; display: none; min-height: 100vh; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
         .active { display: flex !important; }
-        ..info-box { 
-    background: #1e293b; /* Um amarelo visivel profissional, mas que permite ler */
-    padding: 20px; 
-    border-radius: 15px; 
-    border: 1px solid #00f2ff; /* Borda neon para combinar com o seu estilo */
-    text-align: left; 
-    width: 90%; 
-    max-width: 300px; 
-    margin: 15px auto; 
-    color: #ffffff; /* Texto em BRANCO para ficar bem visível */
-}
-
-.info-box p {
-    color: #cbd5e1; /* Cor cinza claro para o texto da descrição */
-    font-size: 15px;
-    line-height: 1.5;
-}
-
-.info-box b {
-    color: #00f2ff; /* O título "OBJETIVO" em neon */
-    display: block;
-    margin-bottom: 5px;
-}
- }
-        .step-label { color: var(--neon); font-size: 10px; font-weight: 900; text-transform: uppercase; display: block; margin-bottom: 8px; }
         
-        .btn-next, .btn-whatsapp { background: #2563eb; color: #fff; padding: 18px; border-radius: 12px; font-weight: 800; border: none; width: 100%; max-width: 320px; cursor: pointer; text-decoration: none; display: block; margin-top: 10px; }
+        .info-box { background: #111827; padding: 20px; border-radius: 15px; border: 1px solid var(--neon); text-align: left; width: 90%; max-width: 320px; margin: 15px auto; }
+        .info-box b { color: var(--neon); display: block; margin-bottom: 5px; font-size: 13px; text-transform: uppercase; }
+        .info-box p { color: #ffffff; font-size: 15px; margin: 0; line-height: 1.5; }
+
+        .btn-next, .btn-whatsapp { background: #2563eb; color: #fff; padding: 18px; border-radius: 12px; font-weight: 800; border: none; width: 100%; max-width: 320px; cursor: pointer; text-decoration: none; display: block; margin: 10px auto; }
         .btn-whatsapp { background: #16a34a; }
-        .btn-close { position: fixed; top: 20px; right: 20px; background: #333; color: #fff; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; z-index: 10001; }
+        .btn-close { position: fixed; top: 20px; right: 20px; background: #333; color: #fff; border: none; border-radius: 50%; width: 40px; height: 40px; font-weight: bold; z-index: 10001; }
 
-        /* Loader */
-        #loader { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: var(--bg); z-index:10002; flex-direction: column; align-items: center; justify-content: center; }
-        .spinner { width: 40px; height: 40px; border: 4px solid #1e293b; border-top: 4px solid var(--neon); border-radius: 50%; animation: spin 0.8s linear infinite; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        /* Nav Inferior */
         .nav-bottom { position: fixed; bottom: 0; width: 100%; height: 60px; background: #050505; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #222; }
     </style>
 </head>
 <body>
 
-<div id="loader"><div class="spinner"></div><p style="color:var(--neon); margin-top:15px; font-weight:900;">VALIDANDO...</p></div>
+<header><h1>LUÍS_SYSTEMS</h1></header>
 
-<header>
-    <h1>LUÍS_SYSTEMS <span>v2.1</span></h1>
-</header>
+<div class="perfil-topo">
+    <div class="foto-perfil">🤖</div> 
+    <div class="info-perfil">
+        <span class="nome-admin">Luís | Fundador</span>
+        <span class="status-online">● Online para suporte</span>
+    </div>
+</div>
 
 <div class="search-box">
     <input type="text" id="searchInput" onkeyup="filtrar()" placeholder="Procurar sistema...">
@@ -122,148 +70,103 @@
     
     <div id="s1" class="tutorial-step active">
         <div id="m-icon" style="font-size: 80px; margin-bottom: 15px;"></div>
-        <h2 id="m-title" style="text-transform: uppercase;"></h2>
-        <div class="info-box"><span class="step-label">🎯 OBJETIVO</span><p id="m-d1"></p></div>
+        <h2 id="m-title" style="color:#fff;"></h2>
+        <div class="info-box"><b>🎯 OBJETIVO</b><p id="m-d1"></p></div>
         <button class="btn-next" onclick="next(2)">COMO FUNCIONA ➔</button>
     </div>
 
     <div id="s2" class="tutorial-step">
         <div style="font-size: 80px;">⚙️</div>
-        <h2>Ação Técnica</h2>
-        <div class="info-box"><span class="step-label">💻 MECANISMO</span><p id="m-d2"></p></div>
+        <h2 style="color:#fff;">Ação Técnica</h2>
+        <div class="info-box"><b>💻 MECANISMO</b><p id="m-d2"></p></div>
         <button class="btn-next" onclick="next(3)">VANTAGEM REAL ➔</button>
     </div>
 
     <div id="s3" class="tutorial-step">
         <div style="font-size: 80px;">💎</div>
-        <h2>Impacto</h2>
-        <div class="info-box"><span class="step-label">💰 RETORNO</span><p id="m-d3"></p></div>
+        <h2 style="color:#fff;">Impacto</h2>
+        <div class="info-box"><b>💰 RETORNO</b><p id="m-d3"></p></div>
         <button class="btn-next" onclick="next(4)">ADQUIRIR AGORA ➔</button>
     </div>
 
     <div id="s4" class="tutorial-step">
         <div style="font-size: 80px;">✅</div>
-        <h2>Finalizar</h2>
+        <h2 style="color:#fff;">Finalizar</h2>
         <div class="info-box" style="text-align:center;">
-            <p>Suporte online disponível.</p>
-            <h3 id="m-price" style="color:var(--neon); font-size:28px;"></h3>
+            <p style="color:#fff;">Suporte disponível via WhatsApp.</p>
+            <h3 id="m-price" style="color:var(--neon); font-size:32px; margin:10px 0;"></h3>
         </div>
-        <a id="wa-link" href="#" target="_blank" class="btn-whatsapp">FALAR COM O DEV NO WHATSAPP</a>
+        <a id="wa-link" href="#" target="_blank" class="btn-whatsapp">FALAR COM O DEV</a>
     </div>
 </div>
 
-<div class="nav-bottom">
-    <span style="color:var(--neon)">📡</span><span>🛠️</span><span>👤</span>
-</div>
+<div class="nav-bottom"><span>📡</span><span>🛠️</span><span>👤</span></div>
 
 <script>
 const projetos = [
-          { 
-        n: 'Consultoria Cyber PME', 
-        i: '🛡️', 
-        p: '2500 MT/Visita', 
-        d1: 'Blindagem total dos dispositivos e redes da sua empresa.', 
-        d2: 'Auditoria de spywares, configuração de DNS seguro e 2FA em massa.', 
-        d3: 'Evite que a sua empresa seja hackeada e perca acesso a contas bancárias.' 
-    },
-      { 
-        n: 'Kill-Switch M-Pesa 2.0', 
-        i: '💀', 
-        p: '4500 MT', 
-        d1: 'Bloqueio total e imediato de transações via SMS de emergência.', 
-        d2: 'Script que monitoriza tentativas de acesso e destrói a sessão se o código de pânico for recebido.', 
-        d3: 'Proteção absoluta contra levantamentos forçados em assaltos. O ladrão não leva nada.' 
-    },
-    { 
-        n: 'Auditor de Caixa Invisível', 
-        i: '🕵️‍♂️', 
-        p: '3800 MT', 
-        d1: 'Evita desvios de dinheiro em bancas e lojas sem o dono estar presente.', 
-        d2: 'Cruza as notificações de entrada (M-Pesa/e-Mola) com o relatório de stock em tempo real.', 
-        d3: 'Acabe com o "roubo de formiga" dos funcionários. Lucro 100% sob seu controlo.' 
-    },
-    { 
-        n: 'Rastreador de Gado/Motor Pro', 
-        i: '🐂', 
-        p: '5200 MT', 
-        d1: 'Localização de ativos de alto valor em zonas remotas ou sem GPS.', 
-        d2: 'Triangulação via antenas GSM (Rede Móvel) para encontrar bens onde o GPS falha.', 
-        d3: 'Proteja o seu investimento rural ou motores de barco contra furtos noturnos.' 
-    },
-    { 
-        n: 'Bot de Sinais Crypto/M-Pesa', 
-        i: '📈', 
-        p: '2900 MT', 
-        d1: 'Alertas automáticos de compra e venda de Bitcoin com saque direto.', 
-        d2: 'Algoritmo que monitoriza variações de preço e envia o momento exato de converter para MT.', 
-        d3: 'Gere renda passiva aproveitando a subida do mercado sem precisar de ser expert.' 
-    },
-    { 
-        n: 'Pânico Fantasma (Áudio)', 
-        i: '🆘', 
-        p: '3200 MT', 
-        d1: 'Ativa gravação e envio de localização sem acender o ecrã do telemóvel.', 
-        d2: 'Ativado por uma sequência de botões de volume. O telefone parece desligado.', 
-        d3: 'Segurança extrema em sequestros ou abordagens. A família ouve tudo e sabe onde você está.' 
-    },
-
-    { n: 'Bloqueio Carro SMS', i: '🚘', p: '3500 MT', d1: 'Corta a ignição da viatura via telemóvel.', d2: 'Integrado ao relé da bomba. Um SMS secreto desliga o motor.', d3: 'Segurança contra carjacking. Recupere o carro sem confronto.' },
-    { n: 'Rastreador GPS Pro', i: '📍', p: '2500 MT', d1: 'Localização exata da viatura em tempo real.', d2: 'Usa satélites para reportar a posição no Google Maps.', d3: 'Saiba onde sua viatura está 24h. Essencial para motoristas.' },
-    { n: 'Anti-Furto Mobile', i: '📱', p: '1200 MT', d1: 'Blindagem remota de dados e fotos.', d2: 'Envia código que apaga o telefone e trava o M-Pesa em caso de roubo.', d3: 'Proteja suas contas bancárias de bandidos após o assalto.' },
-    { n: 'Detetor de Burlas', i: '⚠️', p: '500 MT', d1: 'Identifica mensagens falsas de confirmação de depósito.', d2: 'Bloqueia notificações que simulam o M-Pesa.', d3: 'Evite entregar produtos a troco de mensagens falsas.' },
-    { n: 'Escuta Ambiente', i: '🎙️', p: '1800 MT', d1: 'Ouvir o que acontece no veículo remotamente.', d2: 'Atende chamadas silenciosas e abre o áudio interno.', d3: 'Controle total sobre conduta de funcionários no seu carro.' },
-    { n: 'Cobrador Automático', i: '📉', p: '950 MT', d1: 'Pressão automática para devedores.', d2: 'Envia avisos programados via Zap com notificações jurídicas.', d3: 'Recupere dinheiro esquecido sem precisar de cobrança presencial.' },
-    { n: 'Cofre M-Pesa Bio', i: '🛡️', p: '700 MT', d1: 'Esconde o saldo real em situações de risco.', d2: 'Exibe saldo falso se forçar a abrir o menu.', d3: 'Segurança vital contra extorsões de rua.' },
-    { n: 'Xitique Digital', i: '📊', p: '850 MT', d1: 'Gestão transparente de grupos de poupança.', d2: 'Relatórios automáticos de pagamentos e ordem de recebimento.', d3: 'Acabe com discussões no grupo com contas limpas.' },
-    { n: 'Galeria Invisível', i: '🔐', p: '600 MT', d1: 'Cofre biométrico para fotos privadas.', d2: 'Criptografa pastas que não aparecem na galeria comum.', d3: 'Privacidade mesmo que mexam no seu telemóvel.' },
-    { n: 'Custo de Chapa', i: '🚐', p: '400 MT', d1: 'Controle de lucro líquido para transportes.', d2: 'Subtrai combustível para dar o valor real que deve receber.', d3: 'Saiba o lucro diário e evite desvios do motorista.' },
-    { n: 'Anti-Espião M-Pesa', i: '📸', p: '800 MT', d1: 'Captura foto de quem tentar abrir o M-Pesa.', d2: 'Tira foto frontal após 2 falhas na digital e envia por e-mail.', d3: 'Descubra quem mexeu no seu dinheiro sem autorização.' },
-    { n: 'Detetor de Escuta', i: '🕵️', p: '1500 MT', d1: 'Avisa se a chamada está a ser gravada ou interceptada.', d2: 'Analisa ruídos de fundo que indicam grampos na linha.', d3: 'Privacidade absoluta para negócios sigilosos.' },
-    { n: 'Venda de Wi-Fi', i: '📶', p: '2000 MT', d1: 'Sistema para vender internet na sua loja.', d2: 'Gera códigos temporários que libertam rede após pagamento.', d3: 'Transforme o seu router numa fonte de rendimento.' },
-    { n: 'Recuperar Mensagens', i: '💬', p: '500 MT', d1: 'Permite ler mensagens apagadas no WhatsApp.', d2: 'Guarda o texto da notificação antes de ser deletado.', d3: 'Tenha provas de acordos mesmo que apaguem o rastro.' },
-    { n: 'Calculadora Revenda', i: '📈', p: '350 MT', d1: 'Preço ideal para revenda de produtos.', d2: 'Calcula margem incluindo transporte e sacos.', d3: 'Garanta lucro líquido em cada item vendido.' },
-    { n: 'Alarme de Loja Cam', i: '🚨', p: '1100 MT', d1: 'Usa a câmera como sensor de movimento.', d2: 'Se detetar movimento na loja, liga para o seu número.', d3: 'Segurança barata contra invasões noturnas.' },
-    { n: 'GPS Invisível', i: '👻', p: '700 MT', d1: 'Envia localizações falsas para privacidade.', d2: 'Simula coordenadas em qualquer ponto do mapa.', d3: 'Evite que saibam onde você realmente está.' },
-    { n: 'Alerta de DIRE/BI', i: '📅', p: '400 MT', d1: 'Avisa 30 dias antes do documento expirar.', d2: 'Monitora datas de BI e DIRE com alertas semanais.', d3: 'Evite multas pesadas por documentos vencidos.' },
-    { n: 'Bloqueio Cobrança', i: '🚫', p: '600 MT', d1: 'Silencia chamadas de bancos e marketing.', d2: 'Cruza número com base de dados de telemarketing.', d3: 'Tenha paz no dia a dia sem interrupções chatas.' },
-    { n: 'QR Pago Rápido', i: '📲', p: '450 MT', d1: 'QR Code único para o seu número M-Pesa.', d2: 'Cliente faz scan e valor aparece preenchido.', d3: 'Agilize pagamentos e evite erros de digitação.' },
-    { n: 'Rastreador Escolar', i: '🎒', p: '900 MT', d1: 'Localização de crianças via rede móvel.', d2: 'Reporta posição da mochila a cada 10 minutos.', d3: 'Saiba que o seu filho chegou seguro à escola.' },
-    { n: 'Teclado Anti-Hack', i: '⌨️', p: '1100 MT', d1: 'Protege senhas bancárias contra vírus.', d2: 'Gera teclas aleatórias que impedem espiões.', d3: 'Segurança absoluta para bancos online.' },
-    { n: 'Validade Stock', i: '🏪', p: '750 MT', d1: 'Alerta sobre produtos a expirar.', d2: 'Avisa 7 dias antes do vencimento via notificação.', d3: 'Evite multas e perdas de stock vencido.' },
-    { n: 'Gravador Oculto', i: '🎙️', p: '650 MT', d1: 'Grava chamadas de forma silenciosa.', d2: 'Salva áudios em pasta oculta com data e hora.', d3: 'Tenha provas de acordos verbais importantes.' },
-    { n: 'Backup via SMS', i: '☁️', p: '1200 MT', d1: 'Recupera contactos sem internet.', d2: 'Envie código de outro celular e receba a lista.', d3: 'Não perca clientes se o telefone for roubado.' },
-    { n: 'Radar de Preços', i: '🕵️', p: '700 MT', d1: 'Monitora preços de fornecedores.', d2: 'Avisa quando o preço de um item baixa.', d3: 'Compre barato e garanta o maior lucro.' },
-    { n: 'Wi-Fi Kids', i: '⏳', p: '500 MT', d1: 'Corta internet dos filhos em horários de estudo.', d2: 'Desativa o acesso no router via comando.', d3: 'Garanta o foco nos estudos e o descanso.' },
-    { n: 'Alarme Queda', i: '👴', p: '1100 MT', d1: 'Deteta quedas bruscas de idosos.', d2: 'Usa acelerómetro para ligar para emergência.', d3: 'Segurança vital para idosos que vivem sós.' },
-    { n: 'Scanner de Nota', i: '🔍', p: '700 MT', d1: 'Ajuda a detetar Meticais falsos.', d2: 'Usa filtros de câmera para marcas d\'água.', d3: 'Evite prejuízos em vendas de rua.' },
-    { n: 'Bloqueio de USB', i: '💾', p: '850 MT', d1: 'Impede cópia de arquivos do PC para Pendrives.', d2: 'Desativa portas USB para transferência de dados.', d3: 'Proteja os segredos do seu negócio.' },
-    { n: 'Calculadora Obra', i: '🏗️', p: '450 MT', d1: 'Calcula cimento e areia exatos para obra.', d2: 'Dá o número de sacos baseado na área.', d3: 'Evite desperdício e roubos de cimento.' },
-    { n: 'Detetor de Rato', i: '💻', p: '900 MT', d1: 'Alarme se tocarem no PC bloqueado.', d2: 'Ativa sirene se houver movimento no rato.', d3: 'Saiba se tentaram mexer no seu computador.' },
-    { n: 'Credelec Partilha', i: '🏮', p: '400 MT', d1: 'Divide custo de energia entre várias lojas.', d2: 'Calcula cota baseada nos aparelhos.', d3: 'Acabe com discussões sobre contas partilhadas.' },
-    { n: 'Lista de Compras', i: '🛒', p: '200 MT', d1: 'Calculadora inteligente para o carrinho.', d2: 'Soma itens e avisa se passar do orçamento.', d3: 'Controle o gasto antes de chegar ao caixa.' },
-    { n: 'Ficha de Clientes', i: '👥', p: '550 MT', d1: 'Base de dados para salões e barbearias.', d2: 'Guarda histórico de serviços e contactos.', d3: 'Fidelize clientes com atendimento VIP.' },
-    { n: 'Controle de Bombas', i: '🚰', p: '1300 MT', d1: 'Liga/Desliga bomba de água via telemóvel.', d2: 'Evita transbordo de tanques via relé remoto.', d3: 'Economize energia e água sem subir ao teto.' },
-    { n: 'Gestor Avicultura', i: '🐣', p: '600 MT', d1: 'Controle de ciclo e ração para frangos.', d2: 'Calcula data de abate e consumo por lote.', d3: 'Maximize lucro da capoeira com gestão.' },
-    { n: 'Anti-Print Seguro', i: '🚫', p: '900 MT', d1: 'Impede capturas de ecrã em apps privados.', d2: 'Bloqueia função de print enquanto app aberto.', d3: 'Proteja segredos contra vazamentos.' },
-    { n: 'Calculadora Frete', i: '🚚', p: '450 MT', d1: 'Calcula valor justo de transporte por KM.', d2: 'Inclui desgaste e manutenção no preço.', d3: 'Dê orçamentos lucrativos para frete.' },
-    { n: 'Gestor Barbearia', i: '💈', p: '700 MT', d1: 'Controle de comissões para barbeiros.', d2: 'Regista corte e calcula parte do dono.', d3: 'Organize a equipa e evite erros.' },
-    { n: 'Alarme Porta Aberta', i: '🚪', p: '1100 MT', d1: 'Avisa se a porta da loja ficou aberta.', d2: 'Sensores magnéticos via alerta remoto.', d3: 'Evite roubos ou perda de refrigeração.' },
-    { n: 'E-Ticket Eventos', i: '🎟️', p: '1500 MT', d1: 'Sistema de bilhetes com QR Code.', d2: 'Valida entrada via scan contra falsos.', d3: 'Controle total de bilheteira em festas.' },
-    { n: 'Ficha Oficina Pro', i: '🔧', p: '850 MT', d1: 'Registo de peças e garantia de serviço.', d2: 'Gera ordem de serviço via WhatsApp.', d3: 'Organize o fluxo e evite reclamações.' },
-    { n: 'Localizar Chaves', i: '🔑', p: '300 MT', d1: 'Faz comando ou chaves apitarem.', d2: 'Sinal sonoro ativado pelo celular via BT.', d3: 'Não perca mais tempo à procura de chaves.' },
-    { n: 'Gestor de Dízimos', i: '⛪', p: '650 MT', d1: 'Controle financeiro para igrejas.', d2: 'Relatórios mensais de ofertas e dízimos.', d3: 'Gestão organizada dos recursos.' },
-    { n: 'Custo Mão de Obra', i: '👷', p: '400 MT', d1: 'Calcula preço por dia de trabalho técnico.', d2: 'Baseado na complexidade do serviço.', d3: 'Valorize o trabalho e cobre o preço justo.' },
-    { n: 'Bloqueio Apps Kids', i: '🎮', p: '550 MT', d1: 'Trava jogos após tempo limite de uso.', d2: 'Fecha app após tempo diário definido.', d3: 'Controle o vício digital dos filhos.' },
-    { n: 'Scanner de NUIT', i: '🆔', p: '350 MT', d1: 'Valida se um NUIT é real antes de fechar.', d2: 'Verifica estrutura contra padrão oficial.', d3: 'Evite burlas com documentos falsos.' },
-    { n: 'Limpeza Cache Pro', i: '🧹', p: '250 MT', d1: 'Acelera celular limpando lixo.', d2: 'Localiza arquivos que o sistema não apaga.', d3: 'Recupere velocidade no smartphone.' },
-    { n: 'Espião Notifica', i: '👁️', p: '950 MT', d1: 'Clona notificações de outro celular.', d2: 'Reenvia alertas de Zap para seu painel.', d3: 'Monitoria de menores ou funcionários.' }
+    { n: 'Consultoria Cyber PME', i: '🛡️', p: '2500 MT', d1: 'Blindagem total de redes empresariais.', d2: 'Auditoria de spywares e DNS seguro.', d3: 'Evite invasões a contas bancárias.' },
+    { n: 'Kill-Switch M-Pesa 2.0', i: '💀', p: '4500 MT', d1: 'Bloqueio total via SMS de emergência.', d2: 'Destrói a sessão se receber código de pânico.', d3: 'Segurança contra assaltos forçados.' },
+    { n: 'Auditor de Caixa Invisível', i: '🕵️‍♂️', p: '3800 MT', d1: 'Evita desvios em lojas sem o dono.', d2: 'Cruza notificações M-Pesa com stock.', d3: 'Lucro 100% sob seu controlo.' },
+    { n: 'Rastreador de Gado Pro', i: '🐂', p: '5200 MT', d1: 'Localização em zonas sem GPS.', d2: 'Triangulação via antenas GSM.', d3: 'Proteja bens contra furtos noturnos.' },
+    { n: 'Bot Sinais Crypto', i: '📈', p: '2900 MT', d1: 'Alertas automáticos de compra/venda.', d2: 'Monitoriza variações de preço do BTC.', d3: 'Renda passiva direta no M-Pesa.' },
+    { n: 'Pânico Fantasma', i: '🆘', p: '3200 MT', d1: 'Gravação e localização oculta.', d2: 'Ativado pelos botões de volume.', d3: 'Segurança vital em sequestros.' },
+    { n: 'Bloqueio Carro SMS', i: '🚘', p: '3500 MT', d1: 'Corta a ignição via telemóvel.', d2: 'Relé controlado por comando secreto.', d3: 'Recupere o carro sem confronto.' },
+    { n: 'Rastreador GPS Pro', i: '📍', p: '2500 MT', d1: 'Posição precisa em tempo real.', d2: 'Usa satélites e Google Maps.', d3: 'Saiba onde sua viatura está 24h.' },
+    { n: 'Anti-Furto Mobile', i: '📱', p: '1200 MT', d1: 'Blindagem remota de dados.', d2: 'Apaga o telefone via código SMS.', d3: 'Proteja contas após o assalto.' },
+    { n: 'Detetor de Burlas', i: '⚠️', p: '500 MT', d1: 'Identifica SMS falsos de depósito.', d2: 'Bloqueia notificações suspeitas.', d3: 'Evite prejuízos em vendas de rua.' },
+    { n: 'Escuta Ambiente', i: '🎙️', p: '1800 MT', d1: 'Ouvir o áudio interno remotamente.', d2: 'Atende chamadas silenciosas.', d3: 'Controle conduta de funcionários.' },
+    { n: 'Cobrador Automático', i: '📉', p: '950 MT', d1: 'Pressão automática para devedores.', d2: 'Envia avisos programados via Zap.', d3: 'Recupere dinheiro esquecido.' },
+    { n: 'Cofre M-Pesa Bio', i: '🛡️', p: '700 MT', d1: 'Esconde o saldo real em risco.', d2: 'Exibe saldo falso se forçado a abrir.', d3: 'Segurança contra extorsões.' },
+    { n: 'Xitique Digital', i: '📊', p: '850 MT', d1: 'Gestão de grupos de poupança.', d2: 'Relatórios automáticos de dadas.', d3: 'Zero discussões sobre contas.' },
+    { n: 'Galeria Invisível', i: '🔐', p: '600 MT', d1: 'Cofre biométrico para fotos.', d2: 'Criptografa pastas ocultas.', d3: 'Privacidade total no telemóvel.' },
+    { n: 'Custo de Chapa', i: '🚐', p: '400 MT', d1: 'Controle de lucro para transportes.', d2: 'Subtrai combustível automaticamente.', d3: 'Evite desvios do motorista.' },
+    { n: 'Anti-Espião M-Pesa', i: '📸', p: '800 MT', d1: 'Foto de quem tentar abrir o M-Pesa.', d2: 'Envia foto frontal por e-mail.', d3: 'Saiba quem mexeu no seu dinheiro.' },
+    { n: 'Detetor de Escuta', i: '🕵️', p: '1500 MT', d1: 'Avisa se a chamada é gravada.', d2: 'Analisa ruídos de grampos na linha.', d3: 'Privacidade em negócios sigilosos.' },
+    { n: 'Venda de Wi-Fi', i: '📶', p: '2000 MT', d1: 'Venda internet na sua loja.', d2: 'Gera códigos temporários de rede.', d3: 'Transforme router em rendimento.' },
+    { n: 'Recuperar Mensagens', i: '💬', p: '500 MT', d1: 'Ler mensagens apagadas no Zap.', d2: 'Guarda o rastro antes de deletar.', d3: 'Provas de acordos desfeitos.' },
+    { n: 'Calculadora Revenda', i: '📈', p: '350 MT', d1: 'Preço ideal com margem de lucro.', d2: 'Inclui transporte e logística.', d3: 'Garanta lucro em cada item.' },
+    { n: 'Alarme de Loja Cam', i: '🚨', p: '1100 MT', d1: 'Usa câmera como sensor de infra.', d2: 'Liga para si se houver movimento.', d3: 'Segurança barata contra invasões.' },
+    { n: 'GPS Invisível', i: '👻', p: '700 MT', d1: 'Envia localizações falsas.', d2: 'Simula coordenadas em qualquer ponto.', d3: 'Privacidade total de onde está.' },
+    { n: 'Alerta de DIRE/BI', i: '📅', p: '400 MT', d1: 'Avisa antes do documento expirar.', d2: 'Monitora datas com alertas.', d3: 'Evite multas pesadas por atraso.' },
+    { n: 'Bloqueio Cobrança', i: '🚫', p: '600 MT', d1: 'Silencia chamadas de marketing.', d2: 'Cruza números com base de dados.', d3: 'Paz sem interrupções chatas.' },
+    { n: 'QR Pago Rápido', i: '📲', p: '450 MT', d1: 'QR Code único para seu número.', d2: 'Scan preenche valor automático.', d3: 'Evite erros de digitação de conta.' },
+    { n: 'Rastreador Escolar', i: '🎒', p: '900 MT', d1: 'Localização de crianças via GSM.', d2: 'Reporta posição a cada 10 min.', d3: 'Saiba que o filho chegou seguro.' },
+    { n: 'Teclado Anti-Hack', i: '⌨️', p: '1100 MT', d1: 'Protege senhas contra vírus.', d2: 'Gera teclas aleatórias seguras.', d3: 'Segurança absoluta para bancos.' },
+    { n: 'Validade Stock', i: '🏪', p: '750 MT', d1: 'Alerta sobre produtos a expirar.', d2: 'Notifica 7 dias antes do fim.', d3: 'Evite multas de stock vencido.' },
+    { n: 'Gravador Oculto', i: '🎙️', p: '650 MT', d1: 'Grava chamadas silenciosamente.', d2: 'Salva áudios em pasta secreta.', d3: 'Tenha provas de acordos verbais.' },
+    { n: 'Backup via SMS', i: '☁️', p: '1200 MT', d1: 'Recupera contactos sem net.', d2: 'Envia lista para outro número.', d3: 'Não perca clientes se roubado.' },
+    { n: 'Radar de Preços', i: '🕵️', p: '700 MT', d1: 'Monitora preços de fornecedores.', d2: 'Avisa quando o preço baixa.', d3: 'Compre barato e lucre mais.' },
+    { n: 'Wi-Fi Kids', i: '⏳', p: '500 MT', d1: 'Corta net em horas de estudo.', d2: 'Desativa acesso via comando.', d3: 'Garanta o foco e o descanso.' },
+    { n: 'Alarme Queda', i: '👴', p: '1100 MT', d1: 'Deteta quedas de idosos.', d2: 'Liga para emergência automático.', d3: 'Segurança para quem vive só.' },
+    { n: 'Scanner de Nota', i: '🔍', p: '700 MT', d1: 'Ajuda detetar Meticais falsos.', d2: 'Filtros para marcas de água.', d3: 'Evite prejuízos em vendas.' },
+    { n: 'Bloqueio de USB', i: '💾', p: '850 MT', d1: 'Impede cópia de arquivos do PC.', d2: 'Desativa portas para pendrives.', d3: 'Proteja segredos do negócio.' },
+    { n: 'Calculadora Obra', i: '🏗️', p: '450 MT', d1: 'Calcula cimento e areia exatos.', d2: 'Número de sacos por área.', d3: 'Evite desperdício e roubos.' },
+    { n: 'Detetor de Rato', i: '💻', p: '900 MT', d1: 'Alarme se tocarem no PC.', d2: 'Sirene se houver movimento.', d3: 'Saiba se mexeram no computador.' },
+    { n: 'Credelec Partilha', i: '🏮', p: '400 MT', d1: 'Divide custo entre várias lojas.', d2: 'Cálculo baseado nos aparelhos.', d3: 'Zero discussões sobre faturas.' },
+    { n: 'Lista de Compras', i: '🛒', p: '200 MT', d1: 'Calculadora para o carrinho.', d2: 'Avisa se passar do orçamento.', d3: 'Controle o gasto no mercado.' },
+    { n: 'Ficha de Clientes', i: '👥', p: '550 MT', d1: 'Base de dados para barbearias.', d2: 'Histórico de serviços e zap.', d3: 'Fidelize clientes com dados.' },
+    { n: 'Controle de Bombas', i: '🚰', p: '1300 MT', d1: 'Liga/Desliga bomba via celular.', d2: 'Evita transbordo via relé.', d3: 'Economize energia e água.' },
+    { n: 'Gestor Avicultura', i: '🐣', p: '600 MT', d1: 'Controle de ciclo e ração.', d2: 'Data de abate e consumo.', d3: 'Maximize lucro da capoeira.' },
+    { n: 'Anti-Print Seguro', i: '🚫', p: '900 MT', d1: 'Impede prints em apps privados.', d2: 'Bloqueia captura de ecrã.', d3: 'Proteja segredos de vazamentos.' },
+    { n: 'Calculadora Frete', i: '🚚', p: '450 MT', d1: 'Valor justo por KM rodado.', d2: 'Inclui manutenção no preço.', d3: 'Dê orçamentos lucrativos.' },
+    { n: 'Gestor Barbearia', i: '💈', p: '700 MT', d1: 'Controle de comissões.', d2: 'Regista corte e parte do dono.', d3: 'Organize a equipa sem erros.' },
+    { n: 'Alarme Porta Aberta', i: '🚪', p: '1100 MT', d1: 'Avisa se a loja ficou aberta.', d2: 'Sensores via alerta remoto.', d3: 'Evite roubos noturnos.' },
+    { n: 'E-Ticket Eventos', i: '🎟️', p: '1500 MT', d1: 'Bilhetes com QR Code único.', d2: 'Valida entrada contra falsos.', d3: 'Bilheteira segura em festas.' },
+    { n: 'Ficha Oficina Pro', i: '🔧', p: '850 MT', d1: 'Registo de peças e garantia.', d2: 'Gera ordem via WhatsApp.', d3: 'Evite reclamações de clientes.' },
+    { n: 'Localizar Chaves', i: '🔑', p: '300 MT', d1: 'Faz as chaves apitarem.', d2: 'Sinal sonoro ativado via BT.', d3: 'Não perca tempo a procurar.' },
+    { n: 'Gestor de Dízimos', i: '⛪', p: '650 MT', d1: 'Controle financeiro de igrejas.', d2: 'Relatórios de dízimos mensais.', d3: 'Gestão organizada de recursos.' },
+    { n: 'Custo Mão de Obra', i: '👷', p: '400 MT', d1: 'Preço por dia de trabalho.', d2: 'Baseado na complexidade.', d3: 'Cobre o preço justo técnico.' },
+    { n: 'Bloqueio Apps Kids', i: '🎮', p: '550 MT', d1: 'Trava jogos após tempo limite.', d2: 'Fecha app automático diário.', d3: 'Controle o vício digital.' },
+    { n: 'Scanner de NUIT', i: '🆔', p: '350 MT', d1: 'Valida NUIT antes de fechar.', d2: 'Verifica estrutura oficial.', d3: 'Evite burlas com dados falsos.' },
+    { n: 'Limpeza Cache Pro', i: '🧹', p: '250 MT', d1: 'Acelera celular limpando lixo.', d2: 'Localiza arquivos ocultos.', d3: 'Recupere velocidade total.' },
+    { n: 'Espião Notifica', i: '👁️', p: '950 MT', d1: 'Clona notificações de outro tel.', d2: 'Reenvia alertas de Zap p/ painel.', d3: 'Monitoria de segurança total.' }
 ];
 
-
 function render() {
-    const g = document.getElementById('projectContainer'); g.innerHTML = '';
+    const container = document.getElementById('projectContainer');
+    container.innerHTML = '';
     projetos.forEach((p, index) => {
-        g.innerHTML += `
+        container.innerHTML += `
         <div class="card" onclick="openP(${index})">
             <div class="icon-container">${p.i}</div>
             <div class="nome-sistema">${p.n}</div>
@@ -274,28 +177,25 @@ function render() {
 
 function openP(idx) {
     const p = projetos[idx];
-    document.getElementById('loader').style.display = 'flex';
-    setTimeout(() => {
-        document.getElementById('loader').style.display = 'none';
-        document.getElementById('modal').style.display = 'block';
-        document.getElementById('m-title').innerText = p.n; 
-        document.getElementById('m-icon').innerText = p.i;
-        document.getElementById('m-d1').innerText = p.d1; 
-        document.getElementById('m-d2').innerText = p.d2;
-        document.getElementById('m-d3').innerText = p.d3; 
-        document.getElementById('m-price').innerText = p.p;
-        
-        let msg = encodeURIComponent(`URGENTE: Quero o sistema ${p.n} agora!`);
-        document.getElementById('wa-link').href = `https://wa.me/258872343542?text=${msg}`;
-    }, 500);
+    document.getElementById('modal').style.display = 'block';
+    document.getElementById('m-title').innerText = p.n; 
+    document.getElementById('m-icon').innerText = p.i;
+    document.getElementById('m-d1').innerText = p.d1; 
+    document.getElementById('m-d2').innerText = p.d2;
+    document.getElementById('m-d3').innerText = p.d3; 
+    document.getElementById('m-price').innerText = p.p;
+    let msg = encodeURIComponent(`Olá Luís, quero o sistema: ${p.n}`);
+    document.getElementById('wa-link').href = `https://wa.me/258872343542?text=${msg}`;
 }
 
 function closeM() { document.getElementById('modal').style.display = 'none'; next(1); }
 function next(s) { document.querySelectorAll('.tutorial-step').forEach(d => d.classList.remove('active')); document.getElementById('s'+s).classList.add('active'); }
 function filtrar() {
-    let b = document.getElementById('searchInput').value.toLowerCase();
-    let c = document.getElementsByClassName('card');
-    for (let i=0; i<c.length; i++) { c[i].style.display = c[i].innerText.toLowerCase().includes(b) ? "flex" : "none"; }
+    let input = document.getElementById('searchInput').value.toLowerCase();
+    let cards = document.getElementsByClassName('card');
+    for (let i = 0; i < cards.length; i++) {
+        cards[i].style.display = cards[i].innerText.toLowerCase().includes(input) ? "block" : "none";
+    }
 }
 window.onload = render;
 </script>
